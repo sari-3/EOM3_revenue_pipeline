@@ -57,7 +57,24 @@ Paste the last lines that `python run_pipeline.py` prints on its second run, and
 from `pytest`.
 
 ```
-(paste here)
+Loaded 6 rows into sr_store_monthly_revenue
+Loaded: £60,797.86 from 14,414 payments
+Source: £60,797.86 from 14,414 payments
+Totals match the sour True
+```
+
+```
+tests/test_transform.py::test_clean_payments_adds_the_month PASSED                             [ 12%]
+tests/test_transform.py::test_summarise_counts_payments_per_store_and_month PASSED             [ 25%]
+tests/test_transform.py::test_clean_targets_reads_the_store_number PASSED                      [ 37%]
+tests/test_transform.py::test_add_targets_works_out_the_percentage PASSED                      [ 50%]
+tests/test_transform.py::test_clean_targets_reads_dates_day_first PASSED                       [ 62%]
+tests/test_transform.py::test_clean_targets_reads_every_store_format PASSED                    [ 75%]
+tests/test_transform.py::test_clean_targets_keeps_only_the_latest_submission PASSED            [ 87%]
+tests/test_transform.py::test_clean_payments_keeps_unreturned_rentals PASSED                   [100%]
+
+========================================= 8 passed in 7.83s =========================================
+```
 ```
 
 ## Anything still open
