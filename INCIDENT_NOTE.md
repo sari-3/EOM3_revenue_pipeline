@@ -41,15 +41,15 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 - **Symptom:** The report shows zero payments for unreturned rentals, and the total payment count is lower than expected
 - **Root cause:** Function `clean_payments` in the `transform.py` file, the `dropna()` method removed all rows containing missing values in any column
-- **Fix:** Specified the essential columns in the subset parameter of dropna(), allowing missing return dates to be retained.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Fix:** Specified the essential columns in the `subset` parameter of `dropna()`, to allow missing return dates to be kept.
+- **Prevention:** A test to check payments with missing return dates are kept and correctly flagged as unreturned
 
-### Fault 6
+<!-- ### Fault 6 (stretch)
 
 - **Symptom:** what someone saw, and which message it explains.
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Prevention:** a test, a check or a habit that would catch this next time. -->
 
 ## Checks after the fixes
 
