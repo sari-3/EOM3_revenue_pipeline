@@ -32,10 +32,10 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 ### Fault 4
 
-- **Symptom:** 
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** April's revenue was lower than expected, and the extracted payment count doesn't equal the count from the source
+- **Root cause:** Function `extract_payments` in the `extract.py` file, the end date was midnight at the beginning of 30th april and excluding payments made later in the day. This happens in the offline fallback too
+- **Fix:** Changed the date filtering to use an exclusive upper boundary of the following day in both the SQL and pandas
+- **Prevention:** A test to check payments made throughout the final reporting day are included and payments outside the reporting period are excluded
 
 ### Fault 5
 
