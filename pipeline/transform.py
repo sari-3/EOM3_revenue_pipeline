@@ -6,7 +6,7 @@ import pandas as pd
 
 def clean_payments(payments: pd.DataFrame) -> pd.DataFrame:
     """Remove incomplete and repeated rows, then add the month and an unreturned flag."""
-    payments = payments.dropna()
+    payments = payments.dropna(subset=["payment_id", "amount", "payment_date", "store_id"])
     payments = payments.drop_duplicates(subset="payment_id")
     return payments.assign(
         month=payments["payment_date"].dt.to_period("M").dt.to_timestamp(),
@@ -25,13 +25,18 @@ def summarise_by_store_month(payments: pd.DataFrame) -> pd.DataFrame:
 
 def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     """Turn finance's file into store_id, month and target_gbp."""
-    store_id = targets["store"].str.extract(r"Store (\d)")[0]
-    month_start = pd.to_datetime(targets["month_start"])
-    return pd.DataFrame({
+    store_id = targets["store"].str.extract(r"(?i)store[\s-]+(\d+)")[0]
+    month_start = pd.to_datetime(targets["month_start"], format="%d/%m/%Y")
+    cleaned = pd.DataFrame({
         "store_id": pd.to_numeric(store_id).astype("Int64"),
         "month": month_start.dt.to_period("M").dt.to_timestamp(),
         "target_gbp": targets["target_gbp"],
-    })
+        "submitted": pd.to_datetime(targets["submitted"]),})
+    cleaned = cleaned.sort_values("submitted")
+    cleaned = cleaned.drop_duplicates(
+        subset=["store_id", "month"],
+        keep="last")
+    return cleaned.drop(columns=["submitted"])
 
 
 def add_targets(summary: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
