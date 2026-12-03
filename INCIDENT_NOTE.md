@@ -12,23 +12,23 @@ In two or three sentences: what was wrong with the report, and what state is it 
 ### Fault 1
 
 - **Symptom:** The revenue and payment figures had doubled when the pipeline was rerun
-- **Root cause:** The load_table function in the load.py file, it used `if_exists="append"`, which inserts new records without removing the ones already there
+- **Root cause:** The `load_table` function in the `load.py` file, it used `if_exists="append"`, which inserts new records without removing the ones already there
 - **Fix:** Changed `if_exists` from `"append"` to `"replace"` - this regenerates the records instead of duplicating them
 - **Prevention:** A test that runs the pipeline twice and checks that the row count stays the same
 
 ### Fault 2
 
 - **Symptom:** The targets for Finance are not matching the corresponding stores, no targets were showing up at all
-- **Root cause:** The regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit. Pandas `pd.` interpreted the date format incorrectly, making the format American and not British. 
+- **Root cause:** Function `clean_targets` in the `transform.py` file, the regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit. Pandas `pd.` interpreted the date format incorrectly, making the format American and not British. 
 - **Fix:** Changed the regular expression to handle the different capitalisations, seperators and any leading zeros. Also explicitly specified the date format as `"%d/%m/%Y"`
 - **Prevention:** A test to check the formats of the store names and another to verify the date strings are being converted to the correct months.
 
 ### Fault 3
 
-- **Symptom:** 
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** Store 2 shows twice in April, which inflates the revenue and payment totals
+- **Root cause:** Function `clean_targets` in the `transform.py` file, the transformation did not account for the resubmitted targets, which caused multiple matches when merging the revenue and target DtaFrames
+- **Fix:** Sorted the targets by submission date and removed duplicate store-month combinations, keeping the latest submission.
+- **Prevention:** A test to make sure only the latest target is kept for each store and month
 
 ### Fault 4
 
