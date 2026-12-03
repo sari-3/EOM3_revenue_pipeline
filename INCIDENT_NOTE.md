@@ -1,7 +1,7 @@
 # Incident note: store revenue pipeline
 
-**Your name:**
-**Date:**
+**Name: Saariyah Rahim**
+**Date: 03/12/2026**
 
 ## Summary
 
@@ -9,21 +9,19 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 ## Faults found
 
-Copy the block below once for every fault you fixed.
-
 ### Fault 1
 
 - **Symptom:** The revenue and payment figures had doubled when the pipeline was rerun
 - **Root cause:** The load_table function in the load.py file, it used `if_exists="append"`, which inserts new records without removing the ones already there
 - **Fix:** Changed `if_exists` from `"append"` to `"replace"` - this regenerates the records instead of duplicating them
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Prevention:** A test that runs the pipeline twice and checks that the row count stays the same
 
 ### Fault 2
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** The targets for Finance are not matching the corresponding stores, no targets were showing up at all
+- **Root cause:** The regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit 
+- **Fix:** Changed the regular expression to handle the different capitalisations, seperators and any leading zeros
+- **Prevention:** A test to check the formats of the store names
 
 ### Fault 3
 
