@@ -19,20 +19,20 @@ In two or three sentences: what was wrong with the report, and what state is it 
 ### Fault 2
 
 - **Symptom:** The targets for Finance are not matching the corresponding stores, no targets were showing up at all
-- **Root cause:** The regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit 
-- **Fix:** Changed the regular expression to handle the different capitalisations, seperators and any leading zeros
-- **Prevention:** A test to check the formats of the store names
+- **Root cause:** The regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit. Pandas `pd.` interpreted the date format incorrectly, making the format American and not British. 
+- **Fix:** Changed the regular expression to handle the different capitalisations, seperators and any leading zeros. Also explicitly specified the date format as `"%d/%m/%Y"`
+- **Prevention:** A test to check the formats of the store names and another to verify the date strings are being converted to the correct months.
 
 ### Fault 3
 
-- **Symptom:** what someone saw, and which message it explains.
+- **Symptom:** 
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
 - **Prevention:** a test, a check or a habit that would catch this next time.
 
 ### Fault 4
 
-- **Symptom:** what someone saw, and which message it explains.
+- **Symptom:** 
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
 - **Prevention:** a test, a check or a habit that would catch this next time.
