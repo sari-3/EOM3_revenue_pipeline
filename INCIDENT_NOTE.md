@@ -21,14 +21,14 @@ In two or three sentences: what was wrong with the report, and what state is it 
 - **Symptom:** The targets for Finance are not matching the corresponding stores, no targets were showing up at all
 - **Root cause:** Function `clean_targets` in the `transform.py` file, the regular expression for `store_id` is case sensitive and only accepted the store names with a space followed by a single digit. Pandas `pd.` interpreted the date format incorrectly, making the format American and not British. 
 - **Fix:** Changed the regular expression to handle the different capitalisations, seperators and any leading zeros. Also explicitly specified the date format as `"%d/%m/%Y"`
-- **Prevention:** A test to check the formats of the store names and another to verify the date strings are being converted to the correct months.
+- **Prevention:** A test to check the formats of the store names and another to verify the date strings are being converted to the correct months - `test_clean_targets_reads_every_store_format()` and `test_clean_targets_reads_dates_day_first()`
 
 ### Fault 3
 
 - **Symptom:** Store 2 shows twice in April, which inflates the revenue and payment totals
 - **Root cause:** Function `clean_targets` in the `transform.py` file, the transformation did not account for the resubmitted targets, which caused multiple matches when merging the revenue and target DtaFrames
 - **Fix:** Sorted the targets by submission date and removed duplicate store-month combinations, keeping the latest submission.
-- **Prevention:** A test to make sure only the latest target is kept for each store and month
+- **Prevention:** A test to make sure only the latest target is kept for each store and month - `test_clean_targets_keeps_only_the_latest_submission()`
 
 ### Fault 4
 
@@ -42,7 +42,7 @@ In two or three sentences: what was wrong with the report, and what state is it 
 - **Symptom:** The report shows zero payments for unreturned rentals, and the total payment count is lower than expected
 - **Root cause:** Function `clean_payments` in the `transform.py` file, the `dropna()` method removed all rows containing missing values in any column
 - **Fix:** Specified the essential columns in the `subset` parameter of `dropna()`, to allow missing return dates to be kept.
-- **Prevention:** A test to check payments with missing return dates are kept and correctly flagged as unreturned
+- **Prevention:** A test to check payments with missing return dates are kept and correctly flagged as unreturned - `test_clean_payments_keeps_unreturned_rentals()`
 
 ### Fault 6 (stretch)
 
