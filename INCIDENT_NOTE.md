@@ -39,9 +39,9 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 ### Fault 5
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
+- **Symptom:** The report shows zero payments for unreturned rentals, and the total payment count is lower than expected
+- **Root cause:** Function `clean_payments` in the `transform.py` file, the `dropna()` method removed all rows containing missing values in any column
+- **Fix:** Specified the essential columns in the subset parameter of dropna(), allowing missing return dates to be retained.
 - **Prevention:** a test, a check or a habit that would catch this next time.
 
 ### Fault 6
