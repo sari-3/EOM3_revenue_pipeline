@@ -5,12 +5,25 @@ From this folder, in the JupyterLab terminal:  streamlit run app.py
 import pandas as pd
 import streamlit as st
 
-from pipeline.settings import ROOT
+from pipeline.settings import TABLE, SCHEMA
+from pipeline.db import get_engine, is_postgres
 
 st.set_page_config(page_title="Store revenue", layout="wide")
 st.title("Store revenue against target")
 
-report = pd.read_csv(ROOT / "data" / "snapshot" / "store_monthly_revenue.csv", parse_dates=["month"])
+engine = get_engine()
+
+if is_postgres(engine):
+    name = f"{SCHEMA}.{TABLE}"
+else:
+    name = TABLE
+
+# Read the latest pipeline output
+report = pd.read_sql(
+    f"SELECT * FROM {name}",
+    engine,
+    parse_dates=["month"]
+)
 
 store = st.selectbox("Store", sorted(report["store_id"].unique()))
 store_report = report[report["store_id"] == store].sort_values("month")

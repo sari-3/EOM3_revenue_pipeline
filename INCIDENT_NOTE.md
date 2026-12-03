@@ -44,12 +44,12 @@ In two or three sentences: what was wrong with the report, and what state is it 
 - **Fix:** Specified the essential columns in the `subset` parameter of `dropna()`, to allow missing return dates to be kept.
 - **Prevention:** A test to check payments with missing return dates are kept and correctly flagged as unreturned
 
-<!-- ### Fault 6 (stretch)
+### Fault 6 (stretch)
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time. -->
+- **Symptom:** April is missing from the Streamlit Dashboard, only data upto March is displayed
+- **Root cause:** In `app.py`, `report = pd.read_csv(ROOT / "data" / "snapshot" / "store_monthly_revenue.csv", parse_dates=["month"])`, is reading from the CSV snapshot instead of the database table updated by the pipeline
+- **Fix:** Changed the CSV extraction to connecting with the database and used a database query
+- **Prevention:** a test, a check or a habit that would catch this next time.
 
 ## Checks after the fixes
 
